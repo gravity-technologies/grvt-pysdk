@@ -3,7 +3,8 @@ import json
 import logging
 import time
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from enum import Enum
 from http.cookies import SimpleCookie
 from typing import Any
@@ -36,6 +37,21 @@ class GrvtCookie:
     gravity: str
     expires: datetime
     grvt_account_id: str | None = None
+
+
+def _parse_cookie_expiry(value: str) -> datetime:
+    """Parse a Set-Cookie Expires attribute into an aware UTC datetime.
+
+    The attribute is defined in GMT. Parsing it with strptime and %Z yields a
+    naive datetime, and .timestamp() on a naive value interprets it in the host's
+    local timezone, so the cookie looks fresh for hours after it expired on hosts
+    west of UTC and is refreshed early on hosts east of UTC.
+    """
+    expiry = parsedate_to_datetime(value)
+    if expiry.tzinfo is None:
+        expiry = expiry.replace(tzinfo=timezone.utc)  # noqa: UP017
+
+    return expiry
 
 
 class GrvtRawBase:
@@ -120,10 +136,7 @@ class GrvtRawSyncBase(GrvtRawBase):
                 )
                 cookie.load(cookie_header)
                 cookie_value = cookie["gravity"].value
-                cookie_expiry = datetime.strptime(
-                    cookie["gravity"]["expires"],
-                    "%a, %d %b %Y %H:%M:%S %Z",
-                )
+                cookie_expiry = _parse_cookie_expiry(cookie["gravity"]["expires"])
                 grvt_account_id: str | None = return_value.headers.get(
                     "X-Grvt-Account-Id"
                 )
@@ -212,10 +225,7 @@ class GrvtRawAsyncBase(GrvtRawBase):
                         )
                         cookie.load(cookie_header)
                         cookie_value = cookie["gravity"].value
-                        cookie_expiry = datetime.strptime(
-                            cookie["gravity"]["expires"],
-                            "%a, %d %b %Y %H:%M:%S %Z",
-                        )
+                        cookie_expiry = _parse_cookie_expiry(cookie["gravity"]["expires"])
                         grvt_account_id: str | None = return_value.headers.get(
                             "X-Grvt-Account-Id"
                         )
