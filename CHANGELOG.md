@@ -1,5 +1,12 @@
 # Changelog
 
+## Version [0.2.2] - 2026-12-30
+
+### Changes in 0.2.2
+
+- `grvt-pysdk` is deprecated: importing `pysdk` now emits a `FutureWarning`. Migrate to the new SDK (`pip install grvt`) or CCXT (`pip install ccxt`) using <https://developers.grvt.io/guides/migrating>. This is the final release.
+- added `OrderWithBuilderFee` EIP-712 signing support
+
 ## Version [0.2.1] - 2025-07-24
 
 ### Changes in 0.2.1
