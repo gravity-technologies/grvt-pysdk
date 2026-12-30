@@ -1,12 +1,15 @@
 [project]
 name = "grvt-pysdk"
-version = "0.2.1"
+version = "0.2.2"
 
 description = "GRVT Python SDK"
 requires-python = ">=3.10"
 license = { file = "LICENSE" }
 authors = [
     { name = "GRVT", email = "contact@grvt.io" },
+]
+classifiers = [
+    "Development Status :: 7 - Inactive",
 ]
 readme = { file = "README_PYPI.md", content-type = "text/markdown" }
 dependencies = [

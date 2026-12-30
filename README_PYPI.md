@@ -1,3 +1,12 @@
+> [!WARNING]
+> **`grvt-pysdk` is deprecated and will no longer receive updates.** It won't get fixes or support for new API calls, and this repository will be archived.
+>
+> Thank you for building with it. Please migrate to one of:
+> - **The new GRVT SDK**: `pip install grvt`, covering every call and stream
+> - **CCXT**: `pip install ccxt` with exchange `grvt`, closest to the old `GrvtCcxt` classes
+>
+> Migration guide: https://developers.grvt.io/guides/migrating
+
 <p align="center">
   <a href="https://github.com/astral-sh/uv" target="blank"><img src="https://github.com/astral-sh/uv/blob/8674968a17e5f2ee0dda01d17aaf609f162939ca/docs/assets/logo-letter.svg" height="100" alt="uv logo" /></a>
   <a href="https://pre-commit.com/" target="blank"><img src="https://pre-commit.com/logo.svg" height="100" alt="pre-commit logo" /></a>
@@ -303,6 +312,13 @@ publish                        Publish the project
 ## Changelog
 
 # Changelog
+
+## Version [0.2.2] - 2026-12-30
+
+### Changes in 0.2.2
+
+- `grvt-pysdk` is deprecated: importing `pysdk` now emits a `FutureWarning`. Migrate to the new SDK (`pip install grvt`) or CCXT (`pip install ccxt`) using <https://developers.grvt.io/guides/migrating>. This is the final release.
+- added `OrderWithBuilderFee` EIP-712 signing support
 
 ## Version [0.2.1] - 2025-07-24
 
